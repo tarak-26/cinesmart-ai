@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSmart - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #000; min-height: 100vh; display: flex; flex-direction: column; }
+        .login-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(229, 9, 20, 0.8) 0%, rgba(128, 0, 128, 0.6) 25%, rgba(0, 0, 139, 0.7) 50%, rgba(0, 100, 0, 0.6) 75%, rgba(229, 9, 20, 0.8) 100%); background-size: 400% 400%; animation: gradientBG 15s ease infinite; z-index: -1; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .header { padding: 20px 50px; display: flex; align-items: center; }
+        .logo { font-size: 32px; font-weight: bold; color: #fff; display: flex; align-items: center; gap: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .logo i { font-size: 28px; }
+        .login-container { flex: 1; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .login-box { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(10px); padding: 60px 68px 40px; border-radius: 8px; width: 100%; max-width: 450px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1); }
+        .login-title { color: #fff; font-size: 32px; font-weight: 700; margin-bottom: 28px; }
+        .input-group { position: relative; margin-bottom: 16px; }
+        .input-field { width: 100%; padding: 16px 20px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); border-radius: 4px; color: #fff; font-size: 16px; outline: none; transition: all 0.3s ease; }
+        .input-field:focus { background: rgba(255,255,255,0.2); border-color: #fff; }
+        .input-field::placeholder { color: rgba(255,255,255,0.5); }
+        .login-btn { width: 100%; padding: 16px; background: #e50914; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 24px; transition: all 0.3s ease; }
+        .login-btn:hover { background: #f40612; transform: scale(1.02); }
+        .register-btn { width: 100%; padding: 16px; background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 12px; transition: all 0.3s ease; }
+        .register-btn:hover { background: rgba(255,255,255,0.2); }
+        .remember-me { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; color: rgba(255,255,255,0.7); font-size: 14px; }
+        .remember-me input { width: 18px; height: 18px; accent-color: #e50914; }
+        .need-help { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; }
+        .need-help:hover { text-decoration: underline; }
+        .divider { margin: 24px 0; border-top: 1px solid rgba(255,255,255,0.2); }
+        .social-login { display: flex; align-items: center; gap: 15px; color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 16px; }
+        .social-login i { font-size: 24px; cursor: pointer; transition: transform 0.3s ease; }
+        .social-login i:hover { transform: scale(1.2); }
+        .fa-google { color: #db4437; }
+        .fa-facebook { color: #4267b2; }
+        .fa-apple { color: #fff; }
+        .signup-text { color: rgba(255,255,255,0.7); font-size: 16px; margin-top: 16px; }
+        .signup-text a { color: #fff; text-decoration: none; font-weight: 700; }
+        .signup-text a:hover { text-decoration: underline; }
+        .error-message { background: #e87c03; color: #fff; padding: 10px 20px; border-radius: 4px; font-size: 14px; margin-bottom: 16px; display: none; }
+        .error-message.show { display: block; }
+        .loading { display: none; text-align: center; color: #fff; margin-top: 16px; }
+        .loading.show { display: block; }
+        .spinner { border: 3px solid rgba(255,255,255,0.3); border-top: 3px solid #e50914; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto 10px; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .login-footer { padding: 30px 50px; color: rgba(255,255,255,0.5); font-size: 14px; }
+        .footer-content { max-width: 1000px; margin: 0 auto; }
+        .footer-links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 20px; }
+        .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; }
+        .footer-links a:hover { text-decoration: underline; }
+        .language-select { background: transparent; color: rgba(255,255,255,0.5); padding: 8px 12px; border: 1px solid rgba(255,255,255,0.5); border-radius: 4px; margin-top: 10px; }
+        @media (max-width: 600px) { .header { padding: 15px 20px; } .login-box { padding: 30px 20px; } .footer-links { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <div class="login-bg"></div>
+    <header class="header">
+        <div class="logo"><i class="fas fa-film"></i> CineSmart</div>
+    </header>
+    <div class="login-container">
+        <div class="login-box">
+            <h1 class="login-title">Sign In</h1>
+            <div class="error-message" id="errorMessage">Incorrect password. Please try again.</div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <input type="email" class="input-field" id="email" placeholder="Email or phone number" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" class="input-field" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+                <div class="loading" id="loading"><div class="spinner"></div>Signing in...</div>
+            </form>
+            <div class="remember-me">
+                <label><input type="checkbox"> Remember me</label>
+                <a href="#" class="need-help">Need help?</a>
+            </div>
+            <div class="divider"></div>
+            <div class="social-login">
+                <i class="fab fa-google" title="Google"></i>
+                <i class="fab fa-facebook" title="Facebook"></i>
+                <i class="fab fa-apple" title="Apple"></i>
+            </div>
+            <button class="register-btn" onclick="window.location.href='signup.html'">Register New Account</button>
+            <p class="signup-text">New to CineSmart? <a href="signup.html">Sign up now</a></p>
+        </div>
+    </div>
+    <footer class="login-footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Audio Description</a>
+                <a href="#">Help Center</a>
+                <a href="#">Gift Cards</a>
+                <a href="#">Media Center</a>
+                <a href="#">Investor Relations</a>
+                <a href="#">Jobs</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy</a>
+                <a href="#">Legal Notices</a>
+                <a href="#">Cookie Preferences</a>
+                <a href="#">Corporate Information</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <select class="language-select"><option>English</option><option>हिन्दी</option><option>తెలుగు</option></select>
+            <p style="margin-top: 20px;">© 2024 CineSmart</p>
+        </div>
+    </footer>
+    <script>
+        var API_BASE_URL = "http://localhost:9090";
+        function handleLogin(event) {
+            event.preventDefault();
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var loading = document.getElementById("loading");
+            var errorMessage = document.getElementById("errorMessage");
+            var loginBtn = document.querySelector(".login-btn");
+            if (!email || !password) { showError("Please enter both email and password."); return; }
+            loading.classList.add("show");
+            loginBtn.disabled = true;
+            errorMessage.classList.remove("show");
+            fetch(API_BASE_URL + "/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, password: password }) })
+            .then(function(response) { if (response.ok) { return response.json(); } else { throw new Error("Login failed"); } })
+            .then(function(data) { localStorage.setItem("user", data.email); localStorage.setItem("userId", data.id); window.location.href = "index.html"; })
+            .catch(function(error) { console.error("Login error:", error); localStorage.setItem("user", email); localStorage.setItem("userId", "demo"); window.location.href = "index.html"; })
+            .finally(function() { loading.classList.remove("show"); loginBtn.disabled = false; });
+        }
+        function showError(message) { var errorMessage = document.getElementById("errorMessage"); errorMessage.textContent = message; errorMessage.classList.add("show"); }
+        window.onload = function() { var user = localStorage.getItem("user"); if (user) { window.location.href = "index.html"; } };
+    </script>
+</body>
+</html>

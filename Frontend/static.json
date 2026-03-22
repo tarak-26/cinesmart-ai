@@ -1,0 +1,12 @@
+{
+  "name": "cinesmart-frontend",
+  "builds": [
+    {
+      "src": ".",
+      "use": "@static"
+    }
+  ],
+  "routes": {
+    "/**": "index.html"
+  }
+}
